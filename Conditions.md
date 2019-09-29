@@ -6,7 +6,7 @@ Bleeding
 
 Poisoned
 
-![Ablaze](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/ablaze1.png) 
+![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/ablaze1.png) 
 
 Ablaze
 
@@ -18,7 +18,7 @@ Deafened
 
 Stunned
 
-![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/entangled1.png
+![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/entangled1.png)
 
 Entangled
 
@@ -48,7 +48,7 @@ Surprised
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/unconscious.png)
 
-Prone
+Unconscious
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/grappling.png)
 
