@@ -40,7 +40,7 @@ Prone
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/blinded1.png)
 
-Subject to Fear
+Blinded
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/surprised.png)
 
