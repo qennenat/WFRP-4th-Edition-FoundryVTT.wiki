@@ -28,11 +28,11 @@ Fatigued
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/broken1.png)
 
-Blinded
+Broken
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/fear.png)
 
-Broken
+Subject to Fear
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/prone.png)
 
