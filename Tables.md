@@ -6,7 +6,7 @@ The wfrp4e system has many tables built into the system, which can be accessed i
 
 ![chrome_Xq9BjdagRK](https://user-images.githubusercontent.com/28637157/67040472-29275300-f0e9-11e9-998b-33b68defe7fe.png)
 
-You can then either click on the table you wish to roll on, or instead type the command. For example, `/table hitloc`. Or,
+You can then either click on the table you wish to roll on, or instead type the command. For example, `/table hitloc`.
 
 ### Table Modifiers
 
