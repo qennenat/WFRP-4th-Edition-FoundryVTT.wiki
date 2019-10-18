@@ -1,3 +1,8 @@
+## Condition Lookup
+You can easily look up conditions with the chat command `/cond <condition-name>`. This performs a matching algorithm that finds the closest match to your input, so spelling is not necessary. For instance, `/cond bleeding` and `/cond ble` pulls up the Bleeding condition description.
+
+## Condition List
+
 Bleeding
 
 ![](https://raw.githubusercontent.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/stable/icons/conditions/bleeding1.png) 
