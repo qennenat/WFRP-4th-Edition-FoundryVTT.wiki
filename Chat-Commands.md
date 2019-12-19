@@ -1,0 +1,29 @@
+## Tables
+**Command**: `/table <table-name> <column> <modifier>`
+
+**Example**: `/table critarm +20` `/table career human`
+
+**Note**: `/table <anything-unrecognized>` will pull up the table help menu.
+
+[Wiki Link](https://github.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/wiki/Tables)
+
+## Conditions
+**Command**: `/cond <condition-name>`
+
+**Example**: `/cond ablaze` `/table unconsc`
+
+**Note**: `/cond` will match the closest spelling condition and display it. `/cond abl` == `/cond ablaze`.
+
+[Wiki Link](https://github.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/wiki/Conditions)
+
+## Character Generation
+**Command**: `/char`
+
+**Note**: Begins character generation
+
+[Wiki Link](https://github.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/wiki/Character-Generation)
+
+## Name Generation
+**Command**: `/name <gender>`
+
+**Note**: Generates a name in chat (Also accessible by clicking the "Name" label on a an NPC or creature sheet)
