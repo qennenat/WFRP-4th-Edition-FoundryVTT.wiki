@@ -40,7 +40,11 @@ Tables can easily be added or modified in the system, either directly or through
 
 The system's tables can be accessed in `public/systems/wfrp4e/tables`. Simply adding a file with the proper JSON format (see the included tables) and a name without spaces will allow that table to be rolled. For example, a file can be added, called `catastrophicmis.json` for Catastrophic Miscasts. To roll on it, just type `/table catastrophicmis`
 
-## Module Tables (Recommended)
+## Module Tables
 
 Tables can be added through a module in a similar fashion as system tables. Simply include a top-level folder called `tables` in your module. Within this folder should contain JSON files in a similar fashion described above under system tables, and can be rolled in the same way. 
+
+## World Tables
+
+Tables can be added very simply to a world. Just create a `tables` folder in your world folder and place the tables there. Note, unlike module tables, this won't apply to other worlds you create unless you manually move them. If you have many worlds that need these tables, use Module Tables instead.
 
