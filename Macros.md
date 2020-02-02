@@ -10,7 +10,8 @@ These macros can be used if the actor is selected. Note the only item types this
 
 ### Dragging Actors and Journal Entries
 These macros open the entity's sheet.
-![2020-01-31_19-45-57](https://user-images.githubusercontent.com/28637157/73585007-69290080-4462-11ea-8767-375baa26207b.gif)
+![2020-02-02_17-16-52](https://user-images.githubusercontent.com/28637157/73616990-e1690080-45df-11ea-9c23-381f57c85002.gif)
+
 
 ## Script Macros
 These macros are custom scripts to provide useful functionality.
