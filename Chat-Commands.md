@@ -24,6 +24,6 @@
 [Wiki Link](https://github.com/CatoThe1stElder/WFRP-4th-Edition-FoundryVTT/wiki/Character-Generation)
 
 ## Name Generation
-**Command**: `/name <gender>`
+**Command**: `/name <species> <gender>`
 
 **Note**: Generates a name in chat (Also accessible by clicking the "Name" label on a an NPC or creature sheet)
