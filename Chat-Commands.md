@@ -26,4 +26,6 @@
 ## Name Generation
 **Command**: `/name <species> <gender>`
 
+**Species**: Valid entries are the 'key' values for species - `human` `dwarf` `halfling` `welf` `helf`
+
 **Note**: Generates a name in chat (Also accessible by clicking the "Name" label on a an NPC or creature sheet)
