@@ -3,6 +3,7 @@
 * [Add XP](#add-xp)
 * [Timed Skill Increase Macro](#Timed-Skill-Increase-Macro)
 * [EXPERIMENTAL - Weapon Length Toggle](#EXPERIMENTAL-Weapon-Length-Toggle)
+* [Generate Item Qualities](#Generate-Item-Qualities)
 ## Add Armor Set
 This macro adds the selected armor set to all target tokens.
 ```javascript
@@ -159,4 +160,86 @@ let obj = {}
  })
   actor.update(obj)
 }
+```
+
+***
+
+## Generate Item Qualities
+Generates minimum of 1 item flaw, with a 50% chance for a second item flaw. There is a 5% chance of the item also gaining a quality. It then outputs these flaws and qualities to chat.
+```javascript
+let flaws = [{
+    name: 'Ugly',
+    desc: 'Crafted without any aesthetic awareness whatsoever, Ugly items attract negative attention, and related Fellowship Tests might even suffer a –10 penalty.'
+  },
+  {
+    name: 'Shoddy',
+    desc: 'Hastily crafted by an amateur or fraudster. The item breaks when used in any failed Test rolling a double. Similarly, Shoddy armour breaks if any Critical Hit is sustained to a Hit Location it protects.'
+  },
+  {
+    name: 'Unreliable',
+    desc: 'Crafted without attention to functionality, a failed test using this item receives –1 SL. Further, penalties for wearing Unreliable armour are doubled. '
+  },
+  {
+    name: 'Bulky',
+    desc: 'An awkward design crafted clumsily. Increase Encumbrance by +1 (small trinkets cannot normally have this flaw). Bulky clothing and armour are Enc 1 even when worn, and Fatigue penalties for armour are doubled.'
+  },
+]
+
+let qualities = [{
+    name: 'Fine',
+    desc: 'Meticulously crafted to please the eye. This Quality is a sign of social status and can be taken multiple times. The higher the quality, the more impressive it seems.'
+  },
+  {
+    name: 'Durable',
+    desc: 'Laboriously crafted using strong materials, the item can take +Durable Damage points before it suffers any negatives (see Weapon Damage and Armour Damage on pages 296 and 299) and gains a saving throw of 9+ on a 1d10 roll against instant breakage from sources like Trap Blade (see page 298). This Quality can be taken multiple times. Each time it is taken, the saving throw improves by 1 (e.g. From 9+ to 8+).'
+  },
+  {
+    name: 'Lightweight',
+    desc: 'Cleverly crafted for ease of carrying. Reduce Encumbrance points by 1.'
+  },
+  {
+    name: 'Practical',
+    desc: 'Expertly crafted with utility in mind. A failed test using this item receives +1 SL. If the item is a piece of armour, any penalties for wearing it are reduced by one level (for example from −30 to −20).'
+  },
+]
+let item = {flaws: [], qualities:[]};
+item.flaws.push(flaws[Math.floor(Math.random() * flaws.length)])
+let roll = Math.floor(Math.random() * 2) + 1
+if (roll == 2) {
+  console.log('Adding another flaw')
+  let flag = false;
+  let newFlaw = undefined
+  while (!flag) {
+    newFlaw = flaws[Math.floor(Math.random() * flaws.length)]
+    if (item.flaws.includes(newFlaw)) {
+      console.log('Duped Flaw')
+    } else {
+      flag = true;
+    }
+  }
+  item.flaws.push(newFlaw)
+}
+roll = Math.floor(Math.random() * 20) + 1
+if (roll == 20) {
+  console.log('Adding a Quality')
+  let newQuality = qualities[Math.floor(Math.random() * qualities.length)]
+  item.qualities.push(newQuality)
+}
+let chatContent = `Looted item has <b> ${item.flaws.length} flaw(s) </b>.  <br>`
+item.flaws.forEach( flaw => {
+ chatContent = chatContent + `${flaw.name}, `
+})
+if(item.qualities.length != 0){
+chatContent = chatContent + `<hr> Looted item has <b> ${item.qualities.length} qualities </b>.  <br>`
+item.qualities.forEach( qualities=> {
+ chatContent = chatContent + `${qualities.name}, `
+})
+}
+    let chatData = {
+      user: game.user._id,
+      speaker: ChatMessage.getSpeaker(),
+      content: chatContent
+    };
+    ChatMessage.create(chatData, {});
+
 ```
