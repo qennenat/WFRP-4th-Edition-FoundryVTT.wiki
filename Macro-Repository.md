@@ -79,32 +79,34 @@ This macro requires the about-time module by tposney to function.
 ```javascript
 let enabled = false;
 let chatContent = ''
- 
+
 let disableMacro = (target) => {
-  if (target.actor.data.flags.[[Macro Abbreviation]]Macro !== null && target.actor.data.flags.[[Macro Abbreviation]]Macro !== undefined) {
-    chatContent = `[[Macro Effect - ex. Myrmidia's Blessing of Battle]] on ${target.data.name} has ended. <br> [[Characteristic]]:  
-    ${target.actor.data.data.characteristics.[[characteristic]].initial} -> ${target.actor.data.flags.[[Macro Abbreviation]]Macro}`;
-   let obj = {}
-   obj['flags.[[Macro Abbreviation]]Macro'] = null;
-   target.actor.update({
-     "data.characteristics.ws.initial": target.actor.data.data.characteristics.[[characteristic]].initial - 10
-   })
-   target.actor.update(obj)
-   let chatData = {
-     user: game.user._id,
-     speaker: ChatMessage.getSpeaker(),
-     content: chatContent
-   };
-   ChatMessage.create(chatData, {});
- }
+  if (target.actor.data.flags.	  if (
+target.actor.data.flags.[[Macro Abbreviation]]Macro !== null && target.actor.data.flags.	  if (
+target.actor.data.flags.[[Macro Abbreviation]]Macro !== undefined) {
+    chatContent = `[[Macro Effect - ex. Myrmidia's Blessing of Battle]] on ${target.name} has ended. <br> [[Characteristic]]:  
+     ${target.actor.data.data.characteristics.[[characteristic]].initial} -> ${target.actor.data.flags.[[Macro Abbreviation]]Macro}`;
+    let obj = {}
+    obj['flags.[[Macro Abbreviation]]Macro'] = null;
+    target.actor.update({
+      "data.characteristics.[[characteristic]].initial": target.actor.data.data.characteristics.[[characteristic]].initial - 10
+    })
+    target.actor.update(obj)
+    let chatData = {
+      user: game.user._id,
+      speaker: ChatMessage.getSpeaker(),
+      content: chatContent
+    };
+    ChatMessage.create(chatData, {});
+  }
 }
- 
+
 game.user.targets.forEach(target => {
- if (target.actor.data.flags.[[Macro Abbreviation]]Macro !== null && target.actor.data.flags.[[Macro Abbreviation]]Macro !== undefined) {
-   enabled = true;
- }
- if (!enabled) {
-   chatContent = `Casting [[Macro Effect - ex. Myrmidia's Blessing of Battle]] on ${target.data.name} <br> [[Characteristic]]:
+  if (target.actor.data.flags.[[Macro Abbreviation]]Macro !== null && target.actor.data.flags.[[Macro Abbreviation]]Macro !== undefined) {
+    enabled = true;
+  }
+  if (!enabled) {
+    chatContent = `Casting [[Macro Effect - ex. Myrmidia's Blessing of Battle]] on ${target.name} <br> [[Characteristic]]: 
     ${target.actor.data.data.characteristics.[[characteristic]].initial} -> ${parseInt(target.actor.data.data.characteristics.[[characteristic]].initial + 10)}`;
     let obj = {}
     obj['flags.[[Macro Abbreviation]]Macro'] = target.actor.data.data.characteristics.[[characteristic]].initial;
@@ -112,7 +114,6 @@ game.user.targets.forEach(target => {
       "data.characteristics.[[characteristic]].initial": target.actor.data.data.characteristics.[[characteristic]].initial + 10
     })
     target.actor.update(obj)
- 
     game.Gametime.doIn(game.Gametime.DMf({
       seconds: 36
     }), disableMacro(target))
