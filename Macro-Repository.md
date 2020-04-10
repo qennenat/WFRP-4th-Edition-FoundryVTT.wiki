@@ -90,7 +90,6 @@ let disableMacro = (target) => {
      "data.characteristics.ws.initial": target.actor.data.data.characteristics.[[characteristic]].initial - 10
    })
    target.actor.update(obj)
-   this.data.name = "[[Macro Name]]"
    let chatData = {
      user: game.user._id,
      speaker: ChatMessage.getSpeaker(),
@@ -113,7 +112,6 @@ game.user.targets.forEach(target => {
       "data.characteristics.[[characteristic]].initial": target.actor.data.data.characteristics.[[characteristic]].initial + 10
     })
     target.actor.update(obj)
-    this.data.name = "[[Macro Name]] - A"
  
     game.Gametime.doIn(game.Gametime.DMf({
       seconds: 36
