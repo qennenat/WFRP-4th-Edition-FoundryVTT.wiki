@@ -116,7 +116,7 @@ game.user.targets.forEach(target => {
     target.actor.update(obj)
     game.Gametime.doIn(game.Gametime.DMf({
       seconds: 36
-    }), disableMacro(target))
+    }), disableMacro, target)
     let chatData = {
       user: game.user._id,
       speaker: ChatMessage.getSpeaker(),
