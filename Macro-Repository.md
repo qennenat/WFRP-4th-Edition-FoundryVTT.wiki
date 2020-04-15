@@ -4,6 +4,8 @@
 * [Timed Skill Increase Macro](#Timed-Skill-Increase-Macro)
 * [EXPERIMENTAL - Weapon Length Toggle](#EXPERIMENTAL-Weapon-Length-Toggle)
 * [Generate Item Qualities](#Generate-Item-Qualities)
+* [Reset Fortune](#Reset-Fortune)
+
 ## Add Armor Set
 This macro adds the selected armor set to all target tokens.
 ```javascript
@@ -241,4 +243,41 @@ item.qualities.forEach( qualities=> {
     };
     ChatMessage.create(chatData, {});
 
+```
+
+## Reset Fortune
+This macro resets Fortune to all target tokens, based on Fate and Luck talent advances. 
+```javascript
+game.user.targets.forEach(target => {
+	console.log(target.actor.data.data.status.fortune.value);
+
+	let startingFortune = target.actor.data.data.status.fortune.value;
+	let luckNum = 0;
+	let item = target.actor.items.find(i => i.data.name === "Luck")
+		if(item == undefined || item.data.data.advances.value < 1) {
+			luckNum = 0;
+		} else { 
+			for (let item of target.actor.items)
+				{
+				  if (item.type == "talent" && item.name == "Luck")
+				  {
+					luckNum += item.data.data.advances.value;
+				  }
+				}
+		}
+
+	target.actor.update({
+		"data.status.fortune.value": target.actor.data.data.status.fate.value + luckNum
+    })
+ 
+    let chatContent = `Resetting Fortune for ${target.data.name} from ${startingFortune} to ${target.actor.data.data.status.fate.value + luckNum}.`;
+
+	let chatData = {
+		user: game.user._id,
+		content: chatContent
+    };
+
+    ChatMessage.create(chatData, {});  
+ 	console.log(target.actor.data.data.status.fortune.value);
+})
 ```
