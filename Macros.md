@@ -12,7 +12,6 @@ These macros can be used if the actor is selected. Note the only item types this
 These macros open the entity's sheet.
 ![2020-02-02_17-16-52](https://user-images.githubusercontent.com/28637157/73616990-e1690080-45df-11ea-9c23-381f57c85002.gif)
 
-
 ## Script Macros
 These macros are custom scripts to provide useful functionality.
 
@@ -59,3 +58,10 @@ ChatMessage.create({content : WFRP_Tables.formatChatRoll("weather"), user : game
 You can find table names by entering `/table help` in the chat.
 
 **Note**: Weather table requires [Enemy in Shadows Module](https://github.com/moo-man/EiS-FVTT)
+
+## Bypassing the Roll Dialog
+
+`WFRP_Utility.rollItemMacro` takes an additional object as an optional argument that can bypass the roll dialog to instantly roll. `{bypass: true, testModifier: <value>, slBonus: <value>, successBonus: <value>}`
+
+Example
+`WFRP_Utility.rollItemMacro("Zweihander", "weapon", {bypass : true, testModifier: -10, slBonus: 2, successBonus : 1});`
