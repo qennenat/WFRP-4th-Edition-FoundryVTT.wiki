@@ -40,3 +40,15 @@
 **Modifier**: Optional. A modifier for the roll. Ex: 10 for +10%
 
 **Note**: Roll an availability test to determine the availability and the stock of an item.
+
+## Pay
+**Command**: `/pay <String of money>`
+
+**String of money**: A string that provides the information on the type of money and the quantity to remove from the player's character. It uses the abbreviations of WFRP: bp, ss and gc.
+
+**Examples**:
+* /pay 3gc2bp
+* /pay 450bp
+* /pay 2ss12bp4gc
+
+**Note**: If this command is sent by the GM, it will create instead a chat card where players are offered to pay for the amount entered by the GM.
