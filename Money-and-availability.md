@@ -22,6 +22,6 @@ The /pay command, when executed by a GM, will create a chat card with a "Pay" bu
 ## Consolidate the moneys
 ![Annotation 2020-04-26 031146](https://user-images.githubusercontent.com/581736/80294791-88d37a80-876c-11ea-9d47-874b5c171f8e.jpg)
 
-By clicking on this icon on a character sheet, you will consolidate the numbers of coins into their largest denomination, or the fewest number of coins. **Note**: This action is automatically called if a player tries to pay without having enough of one type of money.
+By clicking on this icon on a character sheet, the actor's coins will be consolidated into their largest denominations possible, or the fewest number of coins. **Note**: This action is automatically called if a player tries to pay without having enough of one type of money.
 
 Example: Player A has 0 GC and 30 SS. If he consolidates his money, he will get 1 GC and 10 SS.
