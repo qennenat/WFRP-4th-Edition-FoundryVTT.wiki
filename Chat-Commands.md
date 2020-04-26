@@ -34,7 +34,9 @@
 **Command**: `/avail <settlement> <rarity> <option:modifier>`
 
 **Settlement**: Valid entries are `village` `town` `city`
+
 **Rarity**: Valid entries are `common` `scarce` `rare` `exotic`
+
 **Modifier**: Optional. A modifier for the roll. Ex: 10 for +10%
 
 **Note**: Roll an availability test to determine the availability and the stock of an item.
