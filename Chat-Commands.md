@@ -29,3 +29,12 @@
 **Species**: Valid entries are the 'key' values for species - `human` `dwarf` `halfling` `welf` `helf`
 
 **Note**: Generates a name in chat (Also accessible by clicking the "Name" label on a an NPC or creature sheet)
+
+## Availability test
+**Command**: `/avail <settlement> <rarity> <option:modifier>`
+
+**Settlement**: Valid entries are `village` `town` `city`
+**Rarity**: Valid entries are `common` `scarce` `rare` `exotic`
+**Modifier**: Optional. A modifier for the roll. Ex: 10 for +10%
+
+**Note**: Roll an availability test to determine the availability and the stock of an item.
