@@ -10,7 +10,7 @@
 ## Conditions
 **Command**: `/cond <condition-name>`
 
-**Example**: `/cond ablaze` `/table unconsc`
+**Example**: `/cond ablaze` `/cond unconsc`
 
 **Note**: `/cond` will match the closest spelling condition and display it. `/cond abl` == `/cond ablaze`.
 
