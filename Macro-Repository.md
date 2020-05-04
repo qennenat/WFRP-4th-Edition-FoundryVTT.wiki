@@ -76,22 +76,27 @@ console.log(target.actor.data.data.details.experience.total + XP)
 
 ## Timed Skill Increase Macro
 Increases specified skill by 10, then resets after 10 rounds(36 seconds). This affects all targeted tokens.
-Replace anything inside double brackets[[]], ex: [[Macro Name]] -> Blessing of Battle.
-This macro requires the about-time module by tposney to function.
+This macro is called from any chat macro via the syntax of /macroname macroAbbrev characteristic 'Fancy Macro Name'. ex: /pray bobMacro ws 'Myrmidias Blessing of Battle'
+This macro requires the about-time module by tposney  as well as the Furnace module by KaKaRoTo to function.
 ```javascript
 let enabled = false;
 let chatContent = ''
+let macroAbbrev = args[0];
+let modChar = args[1];
+
+let macroName = "Characteristic Increase"
+if(args[2])
+  macroName = args[2]
 
 let disableMacro = (target) => {
-  if (target.actor.data.flags.	  if (
-target.actor.data.flags.[[Macro Abbreviation]]Macro !== null && target.actor.data.flags.	  if (
-target.actor.data.flags.[[Macro Abbreviation]]Macro !== undefined) {
-    chatContent = `[[Macro Effect - ex. Myrmidia's Blessing of Battle]] on ${target.name} has ended. <br> [[Characteristic]]:  
-     ${target.actor.data.data.characteristics.[[characteristic]].initial} -> ${target.actor.data.flags.[[Macro Abbreviation]]Macro}`;
+  if (target.actor.data.flags.bobMacro !== null && target.actor.data.flags.bobMacro !== undefined) {
+    chatContent = `${macroName} on ${target.name} has ended. <br> ${modChar}:  
+     ${eval(`target.actor.data.data.characteristics.${modChar}.initial`)} -> ${eval(`target.actor.data.flags.${macroAbbrev}`)}`;
     let obj = {}
-    obj['flags.[[Macro Abbreviation]]Macro'] = null;
+    obj[`flags.${macroAbbrev}`] = null;
+    let updateStr = `data.characteristics.${modChar}.initial`
     target.actor.update({
-      "data.characteristics.[[characteristic]].initial": target.actor.data.data.characteristics.[[characteristic]].initial - 10
+      [updateStr]: eval(`target.actor.data.data.characteristics.${modChar}.initial`) - 10
     })
     target.actor.update(obj)
     let chatData = {
@@ -104,18 +109,25 @@ target.actor.data.flags.[[Macro Abbreviation]]Macro !== undefined) {
 }
 
 game.user.targets.forEach(target => {
-  if (target.actor.data.flags.[[Macro Abbreviation]]Macro !== null && target.actor.data.flags.[[Macro Abbreviation]]Macro !== undefined) {
+console.log('31')
+  if (eval(`target.actor.data.flags.${macroAbbrev}`) !== null && eval(`target.actor.data.flags.${macroAbbrev}`) !== undefined) {
     enabled = true;
   }
+  console.log('35')
   if (!enabled) {
-    chatContent = `Casting [[Macro Effect - ex. Myrmidia's Blessing of Battle]] on ${target.name} <br> [[Characteristic]]: 
-    ${target.actor.data.data.characteristics.[[characteristic]].initial} -> ${parseInt(target.actor.data.data.characteristics.[[characteristic]].initial + 10)}`;
+    chatContent = `Casting ${macroName} on ${target.name} <br> ${modChar}: 
+    ${eval(`target.actor.data.data.characteristics.${modChar}.initial`)} -> ${parseInt(eval(`target.actor.data.data.characteristics.${modChar}.initial`) + 10)}`;
+    console.log('39')
     let obj = {}
-    obj['flags.[[Macro Abbreviation]]Macro'] = target.actor.data.data.characteristics.[[characteristic]].initial;
+    obj[`flags.${macroAbbrev}`] = eval(`target.actor.data.data.characteristics.${modChar}.initial`);
+console.log('40')
+    let updateStr = `data.characteristics.${modChar}.initial`
     target.actor.update({
-      "data.characteristics.[[characteristic]].initial": target.actor.data.data.characteristics.[[characteristic]].initial + 10
+      [updateStr]: eval(`target.actor.data.data.characteristics.${modChar}.initial`) + 10
     })
     target.actor.update(obj)
+console.log('48')
+    console.log(target.actor.data.data.characteristics)
     game.Gametime.doIn(game.Gametime.DMf({
       seconds: 36
     }), disableMacro, target)
@@ -125,6 +137,7 @@ game.user.targets.forEach(target => {
       content: chatContent
     };
     ChatMessage.create(chatData, {});
+    console.log('59')
   } else {
     disableMacro(target);
   }
