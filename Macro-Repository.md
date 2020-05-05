@@ -83,10 +83,11 @@ let enabled = false;
 let chatContent = ''
 let macroAbbrev = args[0];
 let modChar = args[1];
+let macroDur = args[2];
 
 let macroName = "Characteristic Increase"
-if(args[2])
-  macroName = args[2]
+if(args[3])
+  macroName = args[3]
 
 let disableMacro = (target) => {
   if (target.actor.data.flags.bobMacro !== null && target.actor.data.flags.bobMacro !== undefined) {
@@ -109,35 +110,31 @@ let disableMacro = (target) => {
 }
 
 game.user.targets.forEach(target => {
-console.log('31')
   if (eval(`target.actor.data.flags.${macroAbbrev}`) !== null && eval(`target.actor.data.flags.${macroAbbrev}`) !== undefined) {
     enabled = true;
   }
-  console.log('35')
   if (!enabled) {
     chatContent = `Casting ${macroName} on ${target.name} <br> ${modChar}: 
     ${eval(`target.actor.data.data.characteristics.${modChar}.initial`)} -> ${parseInt(eval(`target.actor.data.data.characteristics.${modChar}.initial`) + 10)}`;
-    console.log('39')
     let obj = {}
     obj[`flags.${macroAbbrev}`] = eval(`target.actor.data.data.characteristics.${modChar}.initial`);
-console.log('40')
     let updateStr = `data.characteristics.${modChar}.initial`
     target.actor.update({
       [updateStr]: eval(`target.actor.data.data.characteristics.${modChar}.initial`) + 10
     })
     target.actor.update(obj)
-console.log('48')
-    console.log(target.actor.data.data.characteristics)
-    game.Gametime.doIn(game.Gametime.DMf({
-      seconds: 36
-    }), disableMacro, target)
+    
+    if(macroDur > 0){
+    	game.Gametime.doIn(game.Gametime.DMf({
+      	seconds: macroDur
+    	}), disableMacro, target)
+    }
     let chatData = {
       user: game.user._id,
       speaker: ChatMessage.getSpeaker(),
       content: chatContent
     };
     ChatMessage.create(chatData, {});
-    console.log('59')
   } else {
     disableMacro(target);
   }
