@@ -6,7 +6,8 @@ Ingredients for spell casting are not directly included in the system compendium
 **2. In the "Detail" tab of this new item, select "Ingredient" for "Trapping type"**  
 ![Annotation 2020-05-25 001402](https://user-images.githubusercontent.com/581736/82766217-6bea9f80-9e1d-11ea-9871-89be9ab6f650.png)
 
-**3. Add this item to the player character sheet (drag & drop).**  
+**3. Add this item to the player character sheet (drag & drop).**
+  Note that if you do not have any spells, ingredients will instead appear in the miscellaneous section of the inventory.
 
 **4. In the "Trappings" tab, select for what spell this ingredient is available**  
 ![Annotation 2020-05-25 001612](https://user-images.githubusercontent.com/581736/82766235-a5230f80-9e1d-11ea-9e70-202908de7fb9.png)
