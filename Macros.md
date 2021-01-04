@@ -55,6 +55,12 @@ Script macros are more powerful - for example:
 ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("winds"), user : game.user.id})
 ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("weather"), user : game.user.id})
 ```
+
+*Or if I want to roll a sub-table from a table
+```
+ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("weather", {}, "Winter"), user : game.user.id})
+```
+
 You can find table names by entering `/table help` in the chat.
 
 **Note**: Weather table requires [Enemy in Shadows Module](https://github.com/moo-man/EiS-FVTT)
