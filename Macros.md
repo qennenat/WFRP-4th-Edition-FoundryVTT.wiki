@@ -56,7 +56,7 @@ ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("winds"), user :
 ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("weather"), user : game.user.id})
 ```
 
-*Or if I want to roll a sub-table from a table
+*Or if I want to roll a sub-table from a table*
 ```
 ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("weather", {}, "Winter"), user : game.user.id})
 ```
