@@ -52,8 +52,8 @@ Or a script macro
 Script macros are more powerful - for example:
 *I want a macro to roll the Winds and Weather tables simultaneously*
 ```
-ChatMessage.create({content : WFRP_Tables.formatChatRoll("winds"), user : game.user.id})
-ChatMessage.create({content : WFRP_Tables.formatChatRoll("weather"), user : game.user.id})
+ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("winds"), user : game.user.id})
+ChatMessage.create({content : game.wfrp4e.tables.formatChatRoll("weather"), user : game.user.id})
 ```
 You can find table names by entering `/table help` in the chat.
 
